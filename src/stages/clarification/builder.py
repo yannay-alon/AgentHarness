@@ -6,7 +6,7 @@ from src.stages.clarification.prompt import CLARIFICATION_SYSTEM_PROMPT, format_
 from src.research_models.research_state import ResearchContext, ResearchState
 
 
-class QuestionClarifyer(BaseStage[ClarificationQuestions]):
+class QuestionClarifier(BaseStage[ClarificationQuestions]):
     def _build_system_prompt(self) -> str | None:
         return CLARIFICATION_SYSTEM_PROMPT.format()
 

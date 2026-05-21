@@ -6,7 +6,7 @@ from src.research_models.research_state import (
     ResearchContext,
     ResearchState,
 )
-from src.stages.clarification.builder import QuestionClarifyer
+from src.stages.clarification.builder import QuestionClarifier
 from src.stages.clarification.clarification import ClarificationQuestions
 from src.stages.planning.builder import PlannerBuilder
 
@@ -15,7 +15,7 @@ class WorkflowManager:
     def __init__(self, default_model: BaseChatModel) -> None:
         self.graph = self._build_graph().compile()
 
-        self.question_clarifyer = QuestionClarifyer(default_model)
+        self.question_clarifyer = QuestionClarifier(default_model)
         self.planner = PlannerBuilder(default_model)
 
     def _build_graph(self) -> StateGraph[ResearchState]:
