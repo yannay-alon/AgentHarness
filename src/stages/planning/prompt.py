@@ -17,3 +17,15 @@ PLANNING_SYSTEM_PROMPT = PromptTemplate.from_template(
         """
     ).strip(),
 )
+
+REPLANNING_SYSTEM_PROMPT = PromptTemplate.from_template(
+    textwrap.dedent(
+        """
+        You are a replanning agent in a deep research workflow.
+
+        Revise the current plan based on reviewer feedback and any identified data gaps.
+        Preserve good steps, adjust weak ones, and maintain explicit dependencies.
+        """
+    ).strip(),
+)
+

@@ -25,7 +25,7 @@ class ClarificationQuestion(BaseModel):
 
 
 class ClarificationQuestions(BaseModel):
-    questions: list[ClarificationQuestion]
+    questions: list[ClarificationQuestion] = Field(default_factory=list)
 
 
 class ClarificationAnswer(BaseModel):
@@ -34,4 +34,4 @@ class ClarificationAnswer(BaseModel):
 
 
 class ClarificationAnswers(BaseModel):
-    answers: list[ClarificationAnswer]
+    answers: list[ClarificationAnswer] = Field(default_factory=list)

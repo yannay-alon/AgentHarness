@@ -22,6 +22,7 @@ class PlanFeedback(BaseModel):
     step_level_feedbacks: dict[str, str] = Field(default_factory=dict)
 
     @computed_field
+    @property
     def is_plan_approved(self) -> bool:
         if self.plan_level_feedback:
             return False
