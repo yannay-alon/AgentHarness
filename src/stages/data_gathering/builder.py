@@ -7,7 +7,7 @@ from src.research_models.research_state import ResearchContext, ResearchState
 from src.stages.base import BaseStage
 from src.stages.data_gathering.data import GatheredData
 from src.stages.data_gathering.prompt import DATA_GATHERING_SYSTEM_PROMPT
-from src.stages.data_gathering.tools import search_structured_data, search_unstructured_documents
+from src.tools.tools import search_structured_data, search_unstructured_documents
 
 
 class DataGathererBuilder(BaseStage[GatheredData]):
