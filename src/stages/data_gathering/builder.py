@@ -1,13 +1,15 @@
 from collections.abc import Sequence
 
+from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage, HumanMessage
 from langchain_core.tools import BaseTool
+from deepagents.middleware.subagents import SubAgent
 
 from src.research_models.research_state import ResearchContext, ResearchState
 from src.stages.base import BaseStage
 from src.stages.data_gathering.data import GatheredData
 from src.stages.data_gathering.prompt import DATA_GATHERING_SYSTEM_PROMPT
-from src.tools.tools import search_structured_data, search_unstructured_documents
+from src.stages.data_gathering.subagent_specs import build_data_gathering_subagents
 
 
 class DataGathererBuilder(BaseStage[GatheredData]):
@@ -17,11 +19,11 @@ class DataGathererBuilder(BaseStage[GatheredData]):
     def _build_system_prompt(self) -> str:
         return DATA_GATHERING_SYSTEM_PROMPT.format()
 
+    def _build_subagents(self) -> Sequence[SubAgent]:
+        return build_data_gathering_subagents(self.default_model)
+
     def _build_tools(self) -> Sequence[BaseTool]:
-        return [
-            search_unstructured_documents,
-            search_structured_data,
-        ]
+        return []
 
     def format_messages(self, input_data: ResearchState, context: ResearchContext) -> list[BaseMessage]:
         messages: list[BaseMessage] = [

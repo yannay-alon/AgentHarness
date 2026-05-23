@@ -4,6 +4,7 @@ from collections.abc import AsyncIterable, Sequence
 from typing import TypeVar, Generic
 
 from deepagents import create_deep_agent
+from deepagents.middleware.subagents import CompiledSubAgent, SubAgent
 from langchain.agents.middleware import AgentMiddleware
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage, SystemMessage
@@ -44,11 +45,15 @@ class BaseStage(Generic[OutputT], ABC):
     def _build_middlewares(self) -> Sequence[AgentMiddleware]:
         return []
 
+    def _build_subagents(self) -> Sequence[SubAgent | CompiledSubAgent] | None:
+        return None
+
     def _build(self) -> CompiledStateGraph:
         return create_deep_agent(
             model=self.default_model,
             tools=self.tools,
             system_prompt=self.system_prompt,
+            subagents=self._build_subagents(),
             context_schema=ResearchContext,
             response_format=self.response_format,
             middleware=self.middlewares,
@@ -111,3 +116,4 @@ class BaseStage(Generic[OutputT], ABC):
             invoke_arguments.append({"configurable": configuration})
 
         return invoke_arguments
+
